@@ -4,8 +4,11 @@ Two networks, each trained once on mixed synthetic noise and tested at fixed noi
 DnCNN applied band by band (a standard per-band baseline) and a compact NAFNet that takes all 31 bands as input channels,
 so the comparison also shows what using spectral correlation is worth.
 
-**Report:** [report/report.pdf](report/report.pdf). **Rerun on a free GPU:** [rerun.ipynb](rerun.ipynb) (Kaggle or Colab;
-downloads CAVE, evaluates the shipped weights, optionally retrains).
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/git-tejassh/hsi-denoise/blob/main/rerun.ipynb)
+
+**Report:** [report/report.pdf](report/report.pdf). **Rerun on a free GPU:** open [rerun.ipynb](rerun.ipynb) in Colab with the
+badge above and choose *Runtime → Run all* (about 20 min on a T4; it downloads CAVE, evaluates the shipped weights and
+compares with `results/`). The file can also be uploaded to Colab or Kaggle as is. Set `TRAIN = True` to retrain first.
 
 **Scope.** The noise is synthetic and CAVE contains indoor, visible-range (400–700 nm) lab scenes. The results
 compare the models with each other. They do not predict performance on any particular sensor.
