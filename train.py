@@ -26,8 +26,7 @@ def validate(model, val_clean, val_noisy, dev):
     model.eval()
     scores = []
     for clean, noisy in zip(val_clean, val_noisy):
-        with torch.autocast(dev, dtype=torch.float16, enabled=dev == 'cuda'):
-            out = model(noisy[None].to(dev))[0].float().clamp(0, 1)
+        out = model(noisy[None].to(dev))[0].clamp(0, 1)  # fp32: fp16 overflows DnCNN on full cubes
         scores.append(mpsnr(out, clean.to(dev)))
     model.train()
     return float(np.mean(scores))

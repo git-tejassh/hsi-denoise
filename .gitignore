@@ -1,7 +1,8 @@
 data/
 testset/
-runs/
-results/
+results_rerun/
+runs/*/last.pt
+runs/*_shipped/
 __pycache__/
-*.pt
+.ipynb_checkpoints/
 *.log

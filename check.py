@@ -49,5 +49,6 @@ subprocess.run([py, 'train.py', '--model', 'dncnn', '--data', str(data), '--out'
                 '--epochs', '3', '--iters', '5', '--patch', '32'], check=True)
 subprocess.run([py, 'evaluate.py', '--data', str(data), '--runs', str(runs), '--cache', str(tmp / 'testset'),
                 '--out', str(tmp / 'results'), '--time-runs', '3'], check=True)
-assert len(list((tmp / 'results').glob('*.png'))) == 3
+assert len(list((tmp / 'results').glob('*.png'))) == 5  # 3 failure cases + 2 summary plots
+assert (tmp / 'results' / 'per_band.csv').exists() and (tmp / 'results' / 'summary.csv').exists()
 print(f'\nALL CHECKS PASSED  (scratch output in {tmp})')
